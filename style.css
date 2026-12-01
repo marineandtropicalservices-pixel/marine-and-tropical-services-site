@@ -85,29 +85,69 @@ body {
     text-align: center;
     padding: 20px;
     cursor: pointer;
+    border-top: 1px solid var(--pure-white);
+    border-bottom: 1px solid var(--pure-white);
 }
 
-.banner p {
+.banner-track p {
     color: var(--off-white);
+    font-size: 1.25rem;
+    white-space: nowrap;
+    font-weight: 100;
+    gap: 2rem;
+    word-spacing: 0.1rem;
+    text-align: center;
 }
 
-/* ====== Popup styles ====== */
+.banner-track .dot::after {
+    content: "○";
+    margin-left: 2rem;
+    margin-right: 2rem;
+}
+
+.banner-track {
+    display: flex;
+    width: 100%;
+    gap: 2rem;
+    animation: scroll-left 30s linear infinite;
+}
+
+.banner:hover .banner-track {
+    animation-play-state: paused;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 800px) {
+    .banner-track p {
+        font-size: 16px;
+    }
+}
 
 .popup-overlay {
+    z-index: 999999;
     position: fixed;
-    inset: 0;
-    width: 100%;
-    min-height: 100vh;
     background-color: rgba(0, 27, 37, 0.6);
-    z-index: 2147483647;
-    display: flex;
+    min-height: 100vh;
+    width: 100%;
     justify-content: center;
     align-items: center;
+    inset: 0;
+    display: flex;
+    padding: 20px;
+    pointer-events: none;
+
     opacity: 0;
     visibility: hidden;
-    pointer-events: none;
     transition: opacity 0.4s ease, visibility 0.4s ease;
-    padding: 20px;
 }
 
 .popup-overlay.show {
@@ -119,35 +159,18 @@ body {
 .popup-box {
     background: linear-gradient(to bottom right, var(--button-bg-1), var(--button-bg-2));
     width: 100%;
-    max-width: 500px;
+    max-width: 600px;
     border-radius: 12px;
-    border: solid 1px var(--pure-white);
+    border: 1px solid var(--pure-white);
     padding: 40px 30px;
     position: relative;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 20px rgba(0, 0, 0.3);
     text-align: center;
-    transform: scale(0.7);
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: var(--off-white);
 }
 
 .popup-overlay.show .popup-box {
     transform: scale(1);
-}
-
-.popup-content h2 {
-    font-size: 24px;
-    color: var(--off-white);
-    margin-bottom: 15px;
-    margin-top: 15px;
-    font-weight: 900;
-    -webkit-text-stroke: 1px black;
-}
-
-.popup-content p {
-    font-size: 15px;
-    color: var(--off-white);
-    line-height: 1.6;
-    margin-bottom: 25px;
 }
 
 .close-btn {
@@ -156,7 +179,7 @@ body {
     right: 20px;
     background: none;
     border: none;
-    outline: none ;
+    outline: none;
     font-size: 28px;
     color: var(--off-white);
     cursor: pointer;
@@ -168,9 +191,22 @@ body {
     transform: scale(1.2);
 }
 
+.popup-content h2 {
+    font-size: 30px;
+    margin: 15px 0 25px 0;
+    font-weight: 900;
+    -webkit-text-stroke: 1px #0A0A0A;
+}
+
+.popup-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
 .action-btn {
-    background: transparent;
-    border: solid 2px var(--off-white);
+    background: none;
+    border: 1px solid var(--off-white);
     padding: 12px 30px;
     border-radius: 6px;
     cursor: pointer;
@@ -185,8 +221,9 @@ body {
 .action-btn a {
     color: var(--off-white);
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 700;
     font-size: 16px;
+    letter-spacing: 1px;
 }
 
 /* ====== Popup window mobile styles ====== */
@@ -196,7 +233,7 @@ body {
     }
 
     .popup-content h2 {
-        font-size: 20px;
+        font-size: 25px;
     }
 
     .popup-content p {
@@ -581,12 +618,15 @@ body {
 /* ====== Services Section Styles ====== */
 .services-section {
     min-height: 100vh;
+    padding: clamp(64px, 8vw, 96px) var(--section-inline-padding);
+}
+
+.services-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: clamp(18px, 2.4vw, 32px);
     width: min(100%, var(--section-max-width));
     margin: 0 auto;
-    padding: clamp(64px, 8vw, 96px) var(--section-inline-padding);
     align-content: center;
 }
 
@@ -1102,6 +1142,14 @@ color: var(--text-colour);
 color: var(--text-colour);
 }
 
+.referrals-inputs {
+    display: none;
+}
+
+.referrals-inputs.active {
+    display: flex;
+}
+
 .contact-btn {
     background: linear-gradient(to bottom right, var(--button-bg-1) 0%, var(--button-bg-2) 100%);
     color: var(--off-white);
@@ -1145,8 +1193,41 @@ color: var(--text-colour);
     font-size: 14px;
 }
 
-/* Contact Section Mobile Styles */
+.our-details {
+    background-color: var(--input-bg);
+    border: 1px solid #d5d9e0;
+    border-radius: 12px;
+    padding: 20px;
+}
 
+.our-details h3 {
+    color: var(--heading-colour);
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.our-details a {
+    color: var(--text-colour);
+    text-decoration: underline;
+    transition: color 0.2s ease;
+
+    /* Fallback for smaller devices */
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.our-details a:hover {
+    color: #5c94d7;
+}
+
+#infoIcon {
+    margin-right: 8px;
+    color: var(--social-icons);
+    color: #9ea3ad;
+    font-size: 16px;
+}
+
+/* Contact Section Mobile Styles */
 @media (max-width: 950px) {
     .contact-container {
         flex-direction: column;
@@ -1183,6 +1264,17 @@ color: var(--text-colour);
     }
 }
 
+@media (max-width: 413px) {
+    .our-details p {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #infoIcon {
+        margin-bottom: 15px;
+    }
+}
+
 @media (max-width: 400px) {
   .contact-section,
   .contact-container {
@@ -1192,9 +1284,6 @@ color: var(--text-colour);
   .contact-map {
     min-width: 0 !important;
     box-sizing: border-box;
-  }
-  .contact-map iframe {
-    border-radius: 16px;
   }
 }
 
@@ -1280,6 +1369,7 @@ color: var(--text-colour);
     margin: 0 auto;
     color: var(--off-white);
     padding: clamp(24px, 4vw, 40px) clamp(18px, 5vw, 56px);
+    margin-top: 150px;
 }
 
 .mini {
@@ -1391,9 +1481,9 @@ color: var(--text-colour);
 
 /* ====== FAQ Section Styles ====== */
 .faq-section {
-    width: min(100%, 1100px);
+    width: 100%;
     margin: 0 auto;
-    padding: clamp(36px, 5vw, 60px) clamp(18px, 4vw, 30px);
+    padding: clamp(36px, 5vw, 60px) clamp(18px, 4vw, 50px);
     background-color: #eafaff;
 }
 
@@ -1422,7 +1512,7 @@ color: var(--text-colour);
 .faq-question {
     display: flex;
     justify-content: space-between;
-    align-items: cener;
+    align-items: center;
     padding: 16px 20px;
     font-size: 16px;
     font-weight: bold;
@@ -1455,10 +1545,15 @@ details[open] .faq-question::after {
     color: #555;
 }
 
+/* ====== Button Banner Styles ====== */
+
 .button-banner {
-    width: min(100%, 1100px);
+    width: 100%;
     margin: 0 auto;
-    padding: clamp(24px, 4vw, 40px) clamp(18px, 4vw, 30px);
+    margin-bottom: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     color: var(--pure-white);
     background: linear-gradient(to bottom right, var(--button-bg-1), var(--button-bg-2));
 }
@@ -1467,7 +1562,10 @@ details[open] .faq-question::after {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: clamp(20px, 4vw, 40px);
+    gap: clamp(10px, 4vw, 30px);
+    width: 70%;
+    padding-top: 50px;
+    padding-bottom: 50px;
 }
 
 .button-banner-copy {
