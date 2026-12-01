@@ -1,3 +1,4 @@
+// ============ Navbar ============
 const menuBtn = document.querySelector('.menu-btn');
 const navLinks = document.querySelector('.nav-links');
 const navbar = document.querySelector('.navbar');
@@ -19,7 +20,7 @@ navLinkItems.forEach(link => {
     });
 });
 
-// Back to Top Button
+// ============ Back to Top Button ============
 const backToTop = document.getElementById('backToTop');
 
 window.addEventListener('scroll', () => {
@@ -34,7 +35,7 @@ backToTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// Results gallery expand/collapse
+// ============ Results gallery expand/collapse ============
 const resultsGallery = document.getElementById('resultsGallery');
 const toggleGalleryBtn = document.getElementById('toggleGalleryBtn');
 
@@ -69,7 +70,7 @@ if (resultsGallery && toggleGalleryBtn) {
     updateGallery();
 }
 
-// Scroll reveal animations
+// ============ Scroll reveal animations ============
 const revealElements = document.querySelectorAll('.reveal');
 
 const revealObserver = new IntersectionObserver((entries) => {
@@ -90,7 +91,7 @@ revealElements.forEach((element) => {
     revealObserver.observe(element);
 });
 
-// work slider track
+// ============ work slider track ============
 const track = document.querySelector('.slider-track');
 if (track) {
     const slots = Array.from(track.querySelectorAll('.slider-slot'));
@@ -154,37 +155,38 @@ if (track) {
     applyImages();
 }
 
-// Phone Number Input
-const input = document.getElementById('phone')
-const PREFIX = '+44 '
+// ============ Phone Number Input ============
+// ============ Phone Number Input ============
+const inputs = document.querySelectorAll('.phone');
+const PREFIX = '+44 ';
 
-input.addEventListener('focus', () => {
+inputs.forEach((input) => {
+  input.addEventListener('focus', () => {
     if (!input.value.startsWith(PREFIX)) {
-        input.value = PREFIX;
+      input.value = PREFIX;
     }
 
     setTimeout(() => {
-        input.setSelectionRange(input.value.length, input.value.length);
+      input.setSelectionRange(input.value.length, input.value.length);
     }, 0);
-});
+  });
 
-input.addEventListener('keydown', (e) => {
+  input.addEventListener('keydown', (e) => {
     const start = input.selectionStart;
     const end = input.selectionEnd;
 
     if ((e.key === 'Backspace' && start <= PREFIX.length) ||
-    (e.key === 'Delete' && start < PREFIX.length)) {
-        e.preventDefault();
+        (e.key === 'Delete' && start < PREFIX.length)) {
+      e.preventDefault();
     }
-});
+  });
 
-input.addEventListener('input', () => {
+  input.addEventListener('input', () => {
     if (!input.value.startsWith(PREFIX)) {
-        input.value = PREFIX;
+      input.value = PREFIX;
     }
 
     let digits = input.value.slice(PREFIX.length).replace(/\D/g, '');
-
     digits = digits.slice(0, 10);
 
     let formatted = '';
@@ -203,7 +205,9 @@ input.addEventListener('input', () => {
     input.setSelectionRange(input.value.length, input.value.length);
 });
 
-// Capital letter inputs
+  });
+
+// ============ Capital letter inputs ============
 document.querySelectorAll('input#capInput, textarea#capInput').forEach((inputField) => {
     inputField.addEventListener('input', function(e) {
         const value = e.target.value;
@@ -213,7 +217,7 @@ document.querySelectorAll('input#capInput, textarea#capInput').forEach((inputFie
     });
 });
 
-// water testing image changer
+// ============ water testing image changer ============
 const images = [
     "test-1.png", "test-2.png", "test-3.png", "test-4.png", "test-5.png",
     "test-6.jpg", "test-7.jpg", "test-8.jpg", "test-9.jpg", "test-10.jpeg",
@@ -334,6 +338,51 @@ window.addEventListener("resize", () => {
 renderImages();
 startAutoSwitch();
 
+// ============ Banner Ribbon ============
+
+const banner = document.getElementById('banner');
+const targetUrl = 'referral.html';
+
+banner.addEventListener('click', () => {
+    window.location.href = targetUrl;
+});
+
+banner.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        window.location.href = targetUrl
+    }
+});
+
+const ribbonTrack = document.querySelector('.banner-track');
+if (ribbonTrack) {
+    const originalContent = ribbonTrack.innerHTML;
+
+    function setupRibbon() {
+        ribbonTrack.replaceChildren();
+        ribbonTrack.style.width = 'max-content';
+
+        const message = document.createElement('p');
+        message.innerHTML = originalContent;
+        ribbonTrack.appendChild(message);
+
+        while (ribbonTrack.scrollWidth < window.innerWidth) {
+            const copy = message.cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            ribbonTrack.appendChild(copy);
+        }
+
+        Array.from(ribbonTrack.children).forEach((item) => {
+            const copy = item.cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            ribbonTrack.appendChild(copy);
+        });
+    }
+
+    setupRibbon();
+    window.addEventListener('resize', setupRibbon);
+}
+
 // ============ Popup window ============
 document.addEventListener("DOMContentLoaded", () => {
     const popupOverlay = document.getElementById("popupOverlay");
@@ -371,18 +420,4 @@ document.addEventListener("DOMContentLoaded", () => {
             closePopup();
         }
     });
-});
-
-const banner = document.getElementById('banner');
-const targetUrl = 'referral.html';
-
-banner.addEventListener('click', () => {
-    window.location.href = targetUrl;
-});
-
-banner.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        window.location.href = targetUrl
-    }
 });
