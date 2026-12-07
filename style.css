@@ -527,6 +527,7 @@ body {
     position: relative;
     min-height: 100vh;
     display: flex;
+    border-top: 4px solid var(--off-white);
     align-items: center;
     background: linear-gradient(to bottom right, var(--button-bg-1), var(--button-bg-2));
     padding: clamp(64px, 8vw, 96px) var(--section-inline-padding);
@@ -710,7 +711,7 @@ body {
 
 /* ====== Work Section styles ====== */
 .work-section {
-    min-height: 100vh;
+    min-height: fit-content;
     width: 100%;
     padding: clamp(64px, 8vw, 96px) var(--section-inline-padding);
     justify-content: center;
@@ -760,7 +761,7 @@ body {
 
 /* ====== Process Section styles ====== */
 .process-section {
-    min-height: 100vh;
+    min-height: fit-content;
     padding: clamp(64px, 8vw, 96px) var(--section-inline-padding);
     background: var(--off-white);
 }
@@ -958,7 +959,7 @@ body {
 
 /* ====== Testing Section Styles ====== */
 .testing-section {
-    min-height: 100vh;
+    min-height: fit-content;
     padding: clamp(64px, 8vw, 96px) var(--section-inline-padding);
     background-color: var(--off-white);
 }
@@ -1159,7 +1160,7 @@ color: var(--text-colour);
     cursor: pointer;
     font-size: 17px;
     font-weight: 600;
-    transition: 0.2s ease;
+    transition: transform 0.2s ease;
     box-shadow: 0 14px 24px rgba(10, 99, 143, 0.28);
 }
 
@@ -1285,6 +1286,71 @@ color: var(--text-colour);
     min-width: 0 !important;
     box-sizing: border-box;
   }
+}
+
+/*============= Sent Page Styles =============*/
+.sent-body {
+    background: linear-gradient(to bottom right, var(--button-bg-1), var(--button-bg-2) 85%);
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    padding: 15px 25vw;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.main-container {
+    background-color: white;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: 12px;
+}
+
+.main-container h1 {
+    font-size: 30px;
+    margin-bottom: 25px;
+    font-weight: 900;
+}
+
+.main-container p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.main-container button {
+    background: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid black;
+    transition: transform 0.2s ease;
+}
+
+.main-container button a {
+    text-decoration: none;
+    color: black;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.main-container button:hover {
+    transform: scale(1.1);
+}
+
+@media (max-width: 900px) {
+    .sent-body {
+        padding: 5vw;
+    }
+
+    .main-container h1 {
+        font-size: 25px;
+    }
 }
 
 /* Footer Styles */
