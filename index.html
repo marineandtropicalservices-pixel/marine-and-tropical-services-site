@@ -278,101 +278,100 @@
                     
 
             <section class="contact-section" id="contact">
+                <div class="contact-container">
 
-    <div class="contact-container">
+                    <!-- LEFT SIDE: FORM -->
+                    <div class="contact-form reveal reveal-left">
+                        <h3>Let's Talk</h3>
+                        <h1>Contact Us</h1>
+                        <p>Let's bring your dream aquarium to life. Fill out the form below to get started!
+                        <span class="bold">Have a friend with a fish tank?</span> Refer them to get <span class="bold">£20</span> as a thank you once they have 
+                        finished their first service. <a href="referral.html">Learn more</a>
+                        </p>
 
-        <!-- LEFT SIDE: FORM -->
-        <div class="contact-form reveal reveal-left">
-            <h3>Let's Talk</h3>
-            <h1>Contact Us</h1>
-            <p>Let's bring your dream aquarium to life. Fill out the form below to get started!
-               <span class="bold">Have a friend with a fish tank?</span> Refer them to get <span class="bold">£20</span> as a thank you once they have 
-               finished their first service. <a href="referral.html">Learn more</a>
-            </p>
+                        <form id="contactForm">
 
-            <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-                <input type="hidden" name="access_key" value="f63b1296-0660-4d76-98ba-d6d82680c56d">
+                            <div class="input-group">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" name="name" id="fullName" placeholder="Full Name" required>
+                            </div>
 
-                <div class="input-group">
-                    <i class="fa-solid fa-user"></i>
-                    <input type="text" name="Full Name:" id="capInput" placeholder="Full Name" required>
-                </div>
+                            <div class="input-group">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" name="email" placeholder="Email Address" required>
+                            </div>
 
-                <div class="input-group">
-                    <i class="fa-solid fa-envelope"></i>
-                    <input type="email" name="Email:" placeholder="Email Address" required>
-                </div>
+                            <div class="input-group">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel" id="phone" class="phone" name="Phone Number:" maxlength="15" minlength="7" placeholder="Your Phone Number" required>
+                            </div>
 
-                <div class="input-group">
-                    <i class="fa-solid fa-phone"></i>
-                    <input type="tel" id="phone" class="phone" name="Phone Number:" maxlength="15" placeholder="Your Phone Number" required>
-                </div>
+                            <div class="input-group">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <input type="text" id="address" name="address" placeholder="Address">
+                            </div>
 
-                <div class="input-group">
-                    <i class="fa-solid fa-location-dot"></i>
-                    <input type="text" id="address" name="Address:" placeholder="Address">
-                </div>
+                            <div class="input-group">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" name="referralsName" id="referralName" class="referral-group" placeholder="Referral's Full Name (Optional)">
+                            </div>
 
-                <div class="input-group">
-                    <i class="fa-solid fa-user"></i>
-                    <input type="text" name="Referrals Name:" id="capInput" placeholder="Referral's Full Name (Optional)">
-                </div>
+                            <div class="input-group">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" name="referralsEmail" class="referral-group" placeholder="Referral's Email (Optional)">
+                            </div>
 
-                <div class="input-group">
-                    <i class="fa-solid fa-envelope"></i>
-                    <input type="email" name="Referrals Email:" placeholder="Referral's Email (Optional)">
-                </div>
+                            <div class="input-group">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel" id="referralPhone" class="phone referral-group" name="referralsPhone" maxlength="15" placeholder="Your Referral's Phone Number (Optional)">
+                            </div>
 
-                <div class="input-group">
-                    <i class="fa-solid fa-phone"></i>
-                    <input type="tel" id="phone" class="phone" name="Referrals Phone Number:" maxlength="15" placeholder="Your Refferal's Phone Number (Optional)" required>
-                </div>
+                            <div class="input-group textarea">
+                                <i class="fa-solid fa-message" id="messageIcon"></i>
+                                <textarea placeholder="message" id="message" name="message" required></textarea>
+                            </div>
 
-                <div class="input-group textarea">
-                    <i class="fa-solid fa-message" id="messageIcon"></i>
-                    <textarea placeholder="Your message" id="capInput" name="Message:" required></textarea>
-                </div>
+                            <button type="submit" class="contact-btn">Send message</button>
 
-                <button type="submit" class="contact-btn">Send message</button>
-            </form>
-        </div>
+                        </form>
+                    </div>
 
-        <!-- RIGHT SIDE: MAP -->
-        <div class="contact-map reveal reveal-right">
-            <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d310855.3957019772!2d-1.8154096499999999!3d52.5052441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa1f5d642dd1a4909%3A0x4ce31ad00f4d3a14!2sMarine%20and%20tropical%20services!5e0!3m2!1sen!2suk!4v1793719089007!5m2!1sen!2suk"
-                allowfullscreen=""
-                loading="lazy">
-            </iframe>
+                    <!-- RIGHT SIDE: MAP -->
+                    <div class="contact-map reveal reveal-right">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d310855.3957019772!2d-1.8154096499999999!3d52.5052441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa1f5d642dd1a4909%3A0x4ce31ad00f4d3a14!2sMarine%20and%20tropical%20services!5e0!3m2!1sen!2suk!4v1793719089007!5m2!1sen!2suk"
+                            allowfullscreen=""
+                            loading="lazy">
+                        </iframe>
 
             
 
-            <div class="our-details">
-                <h3>Our Information</h3>
-                <p><i class="fa-solid fa-phone" id="infoIcon"></i> <a href="tel:07925220331">07925 220331</a></p><br>
-                <p><i class="fa-solid fa-envelope" id="infoIcon"></i> <a href="mailto:marineandtropicalservices@gmail.com">marineandtropicalservices<wbr>@gmail.com</a></p><br>
-                <p><i class="fa-solid fa-location-dot" id="infoIcon"></i> <a href="https://maps.app.goo.gl/h55C9oe5wJgo3uhAA" target="_blank">West Midlands</a></p>
-            </div>
-            <p class="map-text">Creating beautiful fish tank's across the West Midlands.</p>
-        </div>
+                        <div class="our-details">
+                            <h3>Our Information</h3>
+                            <p><i class="fa-solid fa-phone" id="infoIcon"></i> <a href="tel:07925220331">07925 220331</a></p><br>
+                            <p><i class="fa-solid fa-envelope" id="infoIcon"></i> <a href="mailto:marineandtropicalservices@gmail.com">marineandtropicalservices<wbr>@gmail.com</a></p><br>
+                            <p><i class="fa-solid fa-location-dot" id="infoIcon"></i> <a href="https://maps.app.goo.gl/h55C9oe5wJgo3uhAA" target="_blank">West Midlands</a></p>
+                        </div>
+                        <p class="map-text">Creating beautiful fish tank's across the West Midlands.</p>
+                    </div>
 
-    </div>
+                </div>
 
             </section>
 
             <footer class="footer">
-        <div class="payments">
-            <p>We except the following payment methods:</p>
+                <div class="payments">
+                    <p>We except the following payment methods:</p>
 
-            <div class="payment-icons">
-            <i class="fa-brands fa-apple-pay"></i>
-            <i class="fa-brands fa-google-pay"></i>
-            <i class="fa-brands fa-cc-mastercard"></i>
-            <i class="fa-brands fa-cc-visa"></i>
-            </div>
-        </div>
-<hr>
-        <p class="copyright">© 2026 Marine & Tropical Services. All rights reserved.</p>
+                    <div class="payment-icons">
+                    <i class="fa-brands fa-apple-pay"></i>
+                    <i class="fa-brands fa-google-pay"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-visa"></i>
+                    </div>
+                </div>
+        <hr>
+                <p class="copyright">© 2026 Marine & Tropical Services. All rights reserved.</p>
             </footer>
 
             <button id="backToTop" aria-label="Back to top"><i class="fa-solid fa-angles-up"></i></button>
